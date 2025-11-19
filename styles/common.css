@@ -1,0 +1,25 @@
+:root {
+  --fg-bg: #0b1e2d;
+  --fg-surface: #12263a;
+  --fg-surface-light: #1f3b53;
+  --fg-border: rgba(255, 255, 255, 0.08);
+  --fg-text: #f7f9fc;
+  --fg-text-muted: rgba(247, 249, 252, 0.6);
+  --fg-accent: #2a9d8f;
+  --fg-accent-strong: #e63946;
+  --fg-warning: #f4a261;
+  --fg-success: #2a9d8f;
+  --fg-font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fg-font);
+  background: var(--fg-bg);
+  color: var(--fg-text);
+}
+

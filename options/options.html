@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusGuard Settings</title>
+  <link rel="stylesheet" href="../styles/common.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+
+<body>
+  <main class="options-shell">
+    <header>
+      <h1>FocusGuard Settings</h1>
+      <p>Configure Pomodoro durations. Additional controls arrive with the Work Mode & blocking modules.</p>
+    </header>
+
+    <section>
+      <h2>Pomodoro durations</h2>
+      <form id="timer-form">
+        <label>
+          Focus minutes
+          <input type="number" name="focusMinutes" min="1" max="120" required />
+        </label>
+        <label>
+          Short break minutes
+          <input type="number" name="shortBreakMinutes" min="1" max="60" required />
+        </label>
+        <label>
+          Long break minutes
+          <input type="number" name="longBreakMinutes" min="1" max="60" required />
+        </label>
+        <label>
+          Sessions before long break
+          <input type="number" name="cyclesBeforeLongBreak" min="1" max="12" required />
+        </label>
+        <button class="primary-btn" type="submit">Save durations</button>
+        <p id="status-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="weekly-section">
+      <div class="summary-header">
+        <div>
+          <p class="eyebrow">Current week</p>
+          <h2>Focus minutes (7 days)</h2>
+        </div>
+        <p class="muted" id="week-range-label">Mon — Sun</p>
+      </div>
+      <div id="weekly-graph" class="weekly-graph">
+        <p class="muted">No focus data yet. Complete a session to see insights.</p>
+      </div>
+    </section>
+
+    <section class="daily-section">
+      <div class="summary-header">
+        <div>
+          <p class="eyebrow">Daily view</p>
+          <h2>Recent Sessions</h2>
+        </div>
+        <p class="muted">Most recent first</p>
+      </div>
+      <div id="daily-list" class="daily-list">
+        <p class="muted">No history yet.</p>
+      </div>
+    </section>
+
+    <section class="todo-section">
+      <button id="todo-toggle" class="smart-todo-btn">
+        <span>Smart To-Do List</span>
+        <span id="todo-count" class="todo-count">0 items</span>
+      </button>
+      <div id="todo-panel" class="todo-panel">
+        <div class="todo-stats">
+          <article>
+            <p class="label">Completed</p>
+            <p id="todo-completed" class="metric-value">0</p>
+          </article>
+          <article>
+            <p class="label">Pending</p>
+            <p id="todo-pending" class="metric-value">0</p>
+          </article>
+          <article>
+            <p class="label">Priority focus</p>
+            <p id="todo-priority-breakdown" class="metric-value">–</p>
+          </article>
+        </div>
+
+        <form id="todo-form" class="todo-form">
+          <label>
+            Task
+            <input type="text" id="todo-input" placeholder="Write a clear task..." required />
+          </label>
+          <label>
+            Priority
+            <select id="todo-priority" required>
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <button type="submit" class="primary-btn">Add task</button>
+        </form>
+
+        <ul id="todo-list" class="todo-list">
+          <li class="muted">No tasks yet.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+
+</html>
+

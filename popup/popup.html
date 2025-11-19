@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusGuard Pomodoro</title>
+  <link rel="stylesheet" href="../styles/common.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <div>
+        <button id="nav-back" class="ghost-btn back-btn" title="Back to features">
+          ←
+        </button>
+        <div class="title-stack">
+          <p class="eyebrow">FocusGuard</p>
+          <h1 id="screen-title">Features</h1>
+        </div>
+      </div>
+      <button id="open-settings" class="ghost-btn" title="Open settings">
+        🔥
+      </button>
+    </header>
+
+    <section id="screen-home" class="screen active">
+      <ul class="feature-list">
+        <li>
+          <button class="feature-card" data-feature="pomodoro">
+            <div>
+              <h2>Pomodoro Focus</h2>
+              <p>Structured 25/5 focus cycles</p>
+            </div>
+            <span>›</span>
+          </button>
+        </li>
+        <li>
+          <button class="feature-card" data-feature="music">
+            <div>
+              <h2>Listen Calm Music</h2>
+              <p>Soundscapes to stay in flow</p>
+            </div>
+            <span>›</span>
+          </button>
+        </li>
+        <li>
+          <button class="feature-card" data-feature="todo">
+            <div>
+              <h2>Smart To-Do</h2>
+              <p>Quick tasks with priority focus</p>
+            </div>
+            <span>›</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <section id="screen-pomodoro" class="screen">
+      <section class="timer-card">
+        <p id="mode-label" class="mode-chip">Idle</p>
+        <p id="countdown" class="countdown">25:00</p>
+        <p id="cycle-label" class="cycle-label">Cycle 0 / 4</p>
+      </section>
+
+      <section class="controls">
+        <button id="start-btn" class="primary-btn">Start Focus</button>
+        <button id="pause-btn" class="secondary-btn">Pause</button>
+        <button id="resume-btn" class="secondary-btn">Resume</button>
+        <button id="reset-btn" class="ghost-btn wide">Reset</button>
+      </section>
+
+      <section class="status-grid">
+        <article>
+          <p class="label">Sessions completed</p>
+          <p id="session-count" class="value">0</p>
+        </article>
+        <article>
+          <p class="label">Current phase</p>
+          <p id="phase-value" class="value">Idle</p>
+        </article>
+      </section>
+    </section>
+
+    <section id="screen-music" class="screen">
+      <div class="music-card">
+        <h2>Calm Soundscapes</h2>
+        <p>This is focus guard's recommended YouTube mix. It is a mix of calm music and nature sounds to help you focus and relax.</p>
+
+        <!-- <div class="music-player">
+          <iframe
+            class="music-iframe"
+            src="https://www.youtube.com/embed/f-i_nJLG2Is?si=dbeIeUJG5rtb26sM"
+            title="FocusGuard Calm Mix"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div> -->
+
+        <p class="music-note">Want the full experience? Open the playlist in a new tab:</p>
+        <ul class="music-links">
+          <li><a href="https://www.youtube.com/watch?v=f-i_nJLG2Is&list=RDf-i_nJLG2Is&start_radio=1" target="_blank">FocusGuard Calm Mix (YouTube)</a></li>
+          <li><a href="https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO" target="_blank">Deep Focus (Spotify)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="screen-todo" class="screen">
+      <div class="todo-card">
+        <header class="todo-header">
+          <div>
+            <p class="eyebrow">Smart To-Do</p>
+            <h2>Focus tasks</h2>
+          </div>
+          <span id="popup-todo-count" class="todo-count">0 items</span>
+        </header>
+
+        <form id="popup-todo-form" class="todo-form">
+          <input type="text" id="popup-todo-input" placeholder="Add new task…" required />
+          <select id="popup-todo-priority">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <button type="submit" class="primary-btn">Add</button>
+        </form>
+
+        <ul id="popup-todo-list" class="todo-list">
+          <li class="muted">No tasks yet.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <audio id="alarm-audio" src="../assets/sounds/focus-complete.mp3" preload="auto"></audio>
+  <script type="module" src="popup.js"></script>
+</body>
+
+</html>
+

@@ -1,0 +1,392 @@
+.popup-shell {
+  width: 320px;
+  padding: 16px;
+  background: var(--fg-bg);
+  color: var(--fg-text);
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.popup-header > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-header h1 {
+  margin: 2px 0 0;
+  font-size: 1.2rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-text-muted);
+}
+
+.back-btn {
+  padding: 6px 10px;
+  font-size: 1rem;
+  display: none;
+}
+
+.back-btn.visible {
+  display: inline-flex;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-card {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  background: var(--fg-surface);
+  border: 1px solid var(--fg-border);
+  border-radius: 14px;
+  padding: 14px;
+  color: inherit;
+}
+
+.feature-card h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.feature-card p {
+  margin: 4px 0 0;
+  color: var(--fg-text-muted);
+  font-size: 0.85rem;
+}
+
+.feature-card span {
+  font-size: 1.4rem;
+  opacity: 0.6;
+}
+
+.timer-card {
+  background: var(--fg-surface);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--fg-border);
+  text-align: center;
+}
+
+.mode-chip {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: var(--fg-surface-light);
+  color: var(--fg-text);
+}
+
+.countdown {
+  margin: 12px 0 8px;
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+}
+
+.cycle-label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--fg-text-muted);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.primary-btn {
+  background: var(--fg-accent-strong);
+  color: #fff;
+  grid-column: span 2;
+}
+
+.secondary-btn {
+  background: var(--fg-surface-light);
+  color: var(--fg-text);
+}
+
+.ghost-btn {
+  background: transparent;
+  color: var(--fg-text);
+  border: 1px solid var(--fg-border);
+}
+
+.ghost-btn.wide {
+  grid-column: span 2;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.status-grid article {
+  background: var(--fg-surface);
+  border: 1px solid var(--fg-border);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.music-card {
+  background: var(--fg-surface);
+  border-radius: 16px;
+  border: 1px solid var(--fg-border);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.music-card h2 {
+  margin-top: 0;
+}
+
+.music-links {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--fg-text-muted);
+}
+
+.music-links a {
+  color: var(--fg-accent);
+  text-decoration: none;
+}
+
+.music-links a:hover {
+  text-decoration: underline;
+}
+
+.todo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--fg-surface);
+  border-radius: 16px;
+  border: 1px solid var(--fg-border);
+  padding: 16px;
+}
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.todo-count {
+  font-size: 0.85rem;
+  color: var(--fg-text-muted);
+}
+
+.todo-form {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 8px;
+}
+
+.todo-form input,
+.todo-form select {
+  border-radius: 10px;
+  border: 1px solid var(--fg-border);
+  background: var(--fg-surface-light);
+  color: var(--fg-text);
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.todo-form .primary-btn {
+  grid-column: span 2;
+  padding: 10px;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-item {
+  border: 1px solid var(--fg-border);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.todo-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.todo-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.todo-title.completed {
+  text-decoration: line-through;
+  color: var(--fg-text-muted);
+}
+
+.priority-pill {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.priority-high {
+  background: rgba(230, 57, 70, 0.2);
+  color: #ff6b6b;
+}
+
+.priority-medium {
+  background: rgba(244, 162, 97, 0.2);
+  color: #f4a261;
+}
+
+.priority-low {
+  background: rgba(42, 157, 143, 0.2);
+  color: #2a9d8f;
+}
+
+.todo-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.todo-controls button {
+  background: transparent;
+  border: none;
+  color: var(--fg-text-muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.todo-controls button:hover {
+  color: var(--fg-text);
+}
+
+@media (max-width: 360px) {
+  .popup-shell {
+    width: 100%;
+    min-width: 280px;
+  }
+
+  .todo-form {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-form .primary-btn {
+    grid-column: span 1;
+  }
+
+  .todo-card {
+    padding: 12px;
+  }
+
+  .todo-controls {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .feature-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+.music-player {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--fg-border);
+}
+
+.music-iframe {
+  width: 100%;
+  height: 180px;
+}
+
+.music-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--fg-text-muted);
+}
+
+.label {
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-text-muted);
+}
+
+.value {
+  margin: 4px 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
